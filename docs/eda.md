@@ -3069,14 +3069,8 @@ freq['count_pct'] = (
 | 5-10 | 108988 |
 | 3-5 | 163980 |
 | 1-3 | 47337 |
-
-![Frequency Distribution](images/freq_distri_incident_id.png)
-
-![Contribution Distribution](images/contribution_incident_id.png)
-
 - The distribution is highly spread across a very large number of IncidentIds, with no small group of categories dominating the dataset.
 
-![Contribution Distribution](images/skewed_incident_id.png)
 
 - We can observe how thin the line gets even when we plotted it on top 50 proving the long-tail nature of the data.
 
@@ -3252,7 +3246,6 @@ plt.title("Distribution of Dominant Target Percentage")
 plt.show()
 ```
 
-![Dominant Class Category](images/dom_class_incident_id.png)
 
 #### Purity Statistics
 
@@ -3293,7 +3286,6 @@ plt.title("Entropy Distribution Across IncidentIds")
 plt.show()
 ```
 
-![Entropy Distribution](images/entropy_dist_incident_id.png)
 
 #### Target Distribtution for top 20 IncidentIds
 
@@ -3318,7 +3310,7 @@ plt.title("Target Distribution for Top 20 IncidentIds")
 plt.show()
 ```
 
-![Target Distribution For top 20 IncidentIds](images/tar_dist_top_20_incident_id.png)
+
 
 #### Dominant Class Count
 
@@ -3331,7 +3323,7 @@ plt.title("Dominant IncidentGrade per IncidentId")
 plt.show()
 ```
 
-![Dominant Class Count](images/dom_class_count_incident_id.png)
+
 
 ### Relationship with other numeric Cols
 
@@ -3458,13 +3450,13 @@ freq['count_pct'] = (
 | 3-5 | 37355 |
 | 1-3 | 199368 |
 
-![Frequency Distribution](images/freq_distri_ip_address.png)
 
-![Contribution Distribution](images/contribution_ip_address.png)
+
+
 
 - Nearly one IpAddress appears on ~77% of the data.
 
-![Contribution Distribution](images/skewed_ip_address.png)
+
 
 - We can observe how thin the line gets even when we plotted it on top 50 proving the skewness of the data, with one category contributing overwhelmingly more than the remaining categories.
 
@@ -3586,7 +3578,7 @@ plt.title("Distribution of Dominant Target Percentage")
 plt.show()
 ```
 
-![Dominant Class Category](images/dom_class_ip_address.png)
+
 
 #### Purity Statistics
 
@@ -3627,7 +3619,7 @@ plt.title("Entropy Distribution Across IpAddresses")
 plt.show()
 ```
 
-![Entropy Distribution](images/entropy_dist_ip_address.png)
+
 
 #### Target Distribtution for top 20 IpAddresses
 
@@ -3652,7 +3644,7 @@ plt.title("Target Distribution for Top 20 IpAddresses")
 plt.show()
 ```
 
-![Target Distribution For top 20 IpAddresses](images/tar_dist_top_20_ip_address.png)
+
 
 #### Dominant Class Count
 
@@ -3665,7 +3657,7 @@ plt.title("Dominant IncidentGrade per IpAddress")
 plt.show()
 ```
 
-![Dominant Class Count](images/dom_class_count_ip_address.png)
+
 
 ### Relationship with other numeric Cols
 
@@ -6060,5 +6052,3 @@ freq['count_pct'] = (
 [pic]
 
 #### Dominant Class Count
-
-[pic]
