@@ -1,0 +1,76 @@
+
+name: Python CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/ci.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**/*.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/ci.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --all-groups
+
+      - name: Ruff lint
+        run: uv run --with ruff ruff check .
+
+      - name: Ruff format check
+        run: uv run --with ruff ruff format --check .
+
+      - name: MyPy type checking
+        run: uv run --with mypy mypy --ignore-missing-imports --check-untyped-defs core
+
+      - name: Python syntax validation
+        shell: bash
+        run: |
+          find . \
+            -path './.venv' -prune -o \
+            -path './.git' -prune -o \
+            -name '*.py' -print0 |
+          xargs -0 -r uv run python -m py_compile
+
+      - name: Run tests with coverage
+        run: |
+          uv run --with pytest --with pytest-cov \
+            pytest -v --cov=core --cov-report=term-missing
+
+      - name: Build package
+        run: uv build
