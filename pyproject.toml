@@ -25,31 +25,36 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 
-
 [tool.hatch.build.targets.wheel]
 only-include = ["core"]
-
 
 
 [tool.ruff]
 target-version = "py312"
 line-length = 88
 src = ["core"]
+include = ["*.py"]
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dist",
+]
 
 [tool.ruff.lint]
 select = [
-    "E",      # pycodestyle errors
-    "F",      # Pyflakes
-    "I",      # Import sorting
-    "B",      # Bugbear
-    "UP",     # Pyupgrade
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
 ]
 
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
 line-ending = "lf"
-
 
 
 [tool.mypy]
@@ -63,7 +68,6 @@ no_implicit_optional = true
 show_error_codes = true
 
 
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
@@ -72,7 +76,6 @@ addopts = [
     "-ra",
     "--strict-markers",
 ]
-
 
 
 [tool.coverage.run]
