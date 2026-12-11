@@ -1,9 +1,8 @@
 Ideas
- - I do not think removing data helps instead we should model some data that work on non null data while some that do not need such data. Since some columns seems to be having no nulls anywhere throughout the dataset so we are assuming them to be non nulls in test.
-
- - There is seemingly no numerical columns the columns with numerical data are simply label encoded categorical columns.
+ - I do not think removing data helps instead we should train some model that work on non null data while some that do not need such data. Since some columns seems to be having no nulls anywhere throughout the dataset so we are assuming them to be non nulls in test.
+ - There is seemingly no numerical columns the columns with numerical data are simply label encoded categorical columns. To make things fully uniform we can change even the apparent categorical data labelencoded
  - We should make the data independent of timestamp but to preserve the seasonal nature we can divide timestamp into season, month, date_of_month, week_of_month, day_of_week and time_of_day.
- - CatBoost Encoding is a good to go way also Target Encoding can be useful. Other than these many models have their native categorical handling so we can rely on that as well (like XGBoost Classifier, CatBoost Classifier, LightGBM).
+ - CatBoost Encoding is a good way to go also Target Encoding can be useful. Other than these many models have their native categorical handling so we can rely on that as well (like XGBoost Classifier, CatBoost Classifier, LightGBM).
  - For High Cardinality data having a long tail (many categories appear less than 10 or even less than 5 times) we can combine it into a different section (say OTHER).
  - Make an entropy for each unique value of a feature to help model analyse better.
  - There are only two OSVersion categories in 99% of data ('66','0') out of which much more than 50% is OSVersion '66'. We can fill other versions as 'Others' or '-1'.

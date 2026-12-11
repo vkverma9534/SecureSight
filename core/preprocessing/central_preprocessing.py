@@ -1,7 +1,19 @@
-def ci_smoke_test() -> str:
-    """Verify that the central preprocessing module is accessible."""
-    return "SecureSight CI: central_preprocessing is working!"
+class CentralPreprocessing:
+    def __init__(self, data):
+        self.data = data.copy()
 
+    def labelencode(self):
+        """
+        this is intended to change the apparent categorical columns
+        into labelencoded columns so that it is uniform with other columns 
+        which are categorical but are already labelencoded. This is to ensure 
+        that the model can handle all categorical columns uniformly.
+        """
+        from sklearn.preprocessing import LabelEncoder
+        from pandas.api.types import is_string_dtype
 
-if __name__ == "__main__":
-    print(ci_smoke_test())
+        le = LabelEncoder()
+        for col in self.data.columns:
+            if is_string_dtype(self.data[col].dtype):
+                self.data[col] = le.fit_transform(self.data[col])
+        return self.data
