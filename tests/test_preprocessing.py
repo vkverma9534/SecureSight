@@ -83,3 +83,120 @@ def test_labelencode_for_nulls():
 
     assert result["Name"].isna().sum() == 3
     assert result["Result"].isna().sum() == 2
+
+
+def test_get_information_from_timestamp():
+    df = pd.DataFrame(
+        {
+            "Timestamp": [
+                "2024-01-01 10:30:45",
+                "2024-02-14 15:45:30",
+                "2024-06-15 08:20:10",
+                "2024-12-31 23:59:59",
+                "2025-01-05 12:00:00",
+                "2025-03-10 09:15:20",
+                "2025-04-22 17:40:30",
+                "2025-05-18 06:25:15",
+                "2025-07-04 14:10:50",
+                "2025-08-27 11:35:40",
+                "2025-09-30 19:50:25",
+                "2025-11-12 07:05:10",
+                "2025-12-25 21:45:55",
+            ],
+            "Attempts": [5, 2, 8, 3, 6, 4, 7, 1, 9, 5, 3, 8, 2],
+            "Severity": [
+                "High",
+                "Low",
+                "Medium",
+                "High",
+                "Low",
+                "Medium",
+                "High",
+                "Low",
+                "Medium",
+                "High",
+                "Low",
+                "Medium",
+                "High",
+            ],
+        }
+    )
+
+    processor = CentralPreprocessing(df)
+    result = processor.get_information_from_timestamp("Timestamp")
+
+    assert result["year"].tolist() == [
+        2024,
+        2024,
+        2024,
+        2024,
+        2025,
+        2025,
+        2025,
+        2025,
+        2025,
+        2025,
+        2025,
+        2025,
+        2025,
+    ]
+    assert result["month"].tolist() == [
+        1,
+        2,
+        6,
+        12,
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+    ]
+    assert result["date_of_month"].tolist() == [
+        1,
+        14,
+        15,
+        31,
+        5,
+        10,
+        22,
+        18,
+        4,
+        27,
+        30,
+        12,
+        25,
+    ]
+    assert result["day_of_week"].tolist() == [
+        0,
+        2,
+        5,
+        1,
+        6,
+        0,
+        1,
+        6,
+        4,
+        2,
+        1,
+        2,
+        3,
+    ]
+    assert result["hour"].tolist() == [
+        10,
+        15,
+        8,
+        23,
+        12,
+        9,
+        17,
+        6,
+        14,
+        11,
+        19,
+        7,
+        21,
+    ]
