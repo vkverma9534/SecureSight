@@ -1,17 +1,33 @@
-Ideas
- - I do not think removing data helps instead we should train some model that work on non null data while some that do not need such data. Since some columns seems to be having no nulls anywhere throughout the dataset so we are assuming them to be non nulls in test.
- - There is seemingly no numerical columns the columns with numerical data are simply label encoded categorical columns. To make things fully uniform we can change even the apparent categorical data labelencoded
- - We should make the data independent of timestamp but to preserve the seasonal nature we can divide timestamp into season, month, date_of_month, week_of_month, day_of_week and time_of_day.
- - CatBoost Encoding is a good way to go also Target Encoding can be useful. Other than these many models have their native categorical handling so we can rely on that as well (like XGBoost Classifier, CatBoost Classifier, LightGBM).
- - For High Cardinality data having a long tail (many categories appear less than 10 or even less than 5 times) we can combine it into a different section (say OTHER).
- - Make an entropy for each unique value of a feature to help model analyse better.
- - There are only two OSVersion categories in 99% of data ('66','0') out of which much more than 50% is OSVersion '66'. We can fill other versions as 'Others' or '-1'.
+## Ideas
+
+- I do not think removing data helps instead we should train some model that work on non null data while some that do not need such data. Since some columns seems to be having no nulls anywhere throughout the dataset so we are assuming them to be non nulls in test.
+
+- There is seemingly no numerical columns the columns with numerical data are simply label encoded categorical columns. To make things fully uniform we can change even the apparent categorical data labelencoded.
+
+- We should make the data independent of timestamp but to preserve the seasonal nature we can divide timestamp into season, month, date_of_month, week_of_month, day_of_week and time_of_day.
+
+- Imputation of missing data is matter of subjected models which fits best for what.
+
+- CatBoost Encoding is a good way to go also Target Encoding can be useful. Other than these many models have their native categorical handling so we can rely on that as well (like XGBoost Classifier, CatBoost Classifier, LightGBM).
+
+- For High Cardinality data having a long tail (many categories appear less than 10 or even less than 5 times) we can combine it into a different section (say OTHER).
+
+- Make an entropy for each unique value of a feature to help model analyse better.
+
+- There are only two OSVersion categories in 99% of data ('66','0') out of which much more than 50% is OSVersion '66'. We can fill other versions as 'Others' or '-1'.
+
 - OSVersion and OSFamily are almost completely related (corr greater than 0.99), hence putting both will be exaggeration and won't help much. OSFamily can be removed from further modelling.
+
 - AccountUpn: It's heavily skewed — 2 categories make up approximately 65–70% of the data, and only 70+2 other categories have enough occurrences to be meaningful. I'd keep those 72 categories and group the rest into OTHER. (To be frank I'd only keep 20.)
+
 - AccountName as a column is of extremely high cardinality, not much suitable for EDA, but is correlated with AccountUpn almost 80%. Data preprocessing of it must be handled with care.
+
 - Investigate whether dominant encoded values represent actual categories or special/default values. For example, DeviceName, Sha256 and FolderPath have one category contributing approximately 90–93% of observations. If these are placeholder values, their interpretation during preprocessing will be important.
+
 - Use target purity alongside entropy. Entropy measures uncertainty, while purity measures the proportion of observations belonging to the dominant target class. Both can help identify informative categories.
+
 - Category frequency should also be considered when calculating purity and entropy. A category with two observations and 100% purity is less reliable than one with thousands of observations and similar purity.
+
 - Investigate feature interactions instead of analysing every feature independently. Some potentially useful combinations are:
   - OrgId + DetectorId
   - DetectorId + AlertTitle
@@ -19,13 +35,21 @@ Ideas
   - Sha256 + FileName
   - Sha256 + FolderPath
   - RegistryKey + RegistryValueName
+
 - Distinguish between frequent, rare and completely unseen categories. A category appearing five times in training is different from one that never appeared in training.
+
 - Investigate IncidentId overlap between training and validation sets. Multiple records belonging to the same incident in both sets could cause data leakage, depending on the prediction objective.
+
 - Investigate temporal distribution drift. Target distributions and feature frequencies may change over months, which could affect model generalization.
+
 - Create frequency-based features for high-cardinality columns such as OrgId, DetectorId, AlertTitle and AccountUpn. This can help models understand how frequently a particular category occurs.
+
 - Investigate the stability of category-target relationships across different time periods. A category having high target purity overall does not necessarily mean that its relationship with the target remains stable over time.
+
 - Investigate redundancy between other categorical features using cross-tabulations and conditional entropy. Some examples are AccountUpn–AccountName, Sha256–FileName and Sha256–FolderPath.
+
 - Use smoothed target statistics rather than relying directly on raw category-target proportions. This will prevent categories with very few observations from receiving disproportionately strong importance.
+
 - Compare different representations of highly skewed features rather than deciding their category thresholds arbitrarily. For example, AccountUpn can be experimented with using top 20, top 72 and its original categorical representation.
 Actions
 - Made chunks of data
