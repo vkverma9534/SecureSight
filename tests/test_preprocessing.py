@@ -203,15 +203,9 @@ def test_get_information_from_timestamp():
 
 
 def test_frequency_encoding():
-    df = pd.DataFrame({
-        "entity": (
-            ["A"] * 50
-            + ["B"] * 30
-            + ["C"] * 15
-            + ["D"] * 4
-            + ["E"]
-        )
-    })
+    df = pd.DataFrame(
+        {"entity": (["A"] * 50 + ["B"] * 30 + ["C"] * 15 + ["D"] * 4 + ["E"])}
+    )
 
     processor = CentralPreprocessing(df)
 
