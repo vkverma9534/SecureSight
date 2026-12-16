@@ -200,3 +200,30 @@ def test_get_information_from_timestamp():
         7,
         21,
     ]
+
+
+def test_frequency_encoding():
+    df = pd.DataFrame({
+        "entity": (
+            ["A"] * 50
+            + ["B"] * 30
+            + ["C"] * 15
+            + ["D"] * 4
+            + ["E"]
+        )
+    })
+
+    processor = CentralPreprocessing(df)
+
+    result = processor.frequency_encoding(
+        column="entity",
+        category_coverage_threshold=0.90,
+        min_category_frequency=5,
+    )
+
+    assert set(result["entity"].unique()) == {"A", "B", "C", -1}
+    assert (result["entity"].isin(["D", "E"])).sum() == 0
+    assert (result["entity"] == "A").sum() == 50
+    assert (result["entity"] == "B").sum() == 30
+    assert (result["entity"] == "C").sum() == 15
+    assert (result["entity"] == -1).sum() == 5

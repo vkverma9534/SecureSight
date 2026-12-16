@@ -1,5 +1,5 @@
 import pandas as pd
-
+import numpy as np
 
 class CentralPreprocessing:
     def __init__(self, data):
@@ -36,3 +36,32 @@ class CentralPreprocessing:
         self.data["day_of_week"] = self.data[timestamp_column].dt.dayofweek
         self.data["hour"] = self.data[timestamp_column].dt.hour
         return self.data
+
+    
+    def frequency_encoding(self, column, category_coverage_threshold=None, min_category_frequency=None):
+        """
+        Groups infrequent categories based on their cumulative frequency coverage
+        and minimum occurrence threshold to reduce high cardinality and sparsity.
+        """
+        if category_coverage_threshold is None:
+            category_coverage_threshold = 0.95
+        if min_category_frequency is None:
+            min_category_frequency = 10
+
+        df = self.data.copy()
+
+        frequencies = df[column].value_counts()
+        cumulative_frequency = frequencies.cumsum()
+
+        retained = frequencies.index[
+            (cumulative_frequency.shift(fill_value=0) < category_coverage_threshold * frequencies.sum())
+            & (frequencies >= min_category_frequency)
+        ]
+
+        df[column] = np.where(
+            df[column].isna(),
+            np.nan,
+            np.where(df[column].isin(retained), df[column], -1)
+        )
+
+        return df
