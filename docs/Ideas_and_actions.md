@@ -28,14 +28,6 @@
 
 - Category frequency should also be considered when calculating purity and entropy. A category with two observations and 100% purity is less reliable than one with thousands of observations and similar purity.
 
-- Investigate feature interactions instead of analysing every feature independently. Some potentially useful combinations are:
-  - OrgId + DetectorId
-  - DetectorId + AlertTitle
-  - AccountUpn + DeviceName
-  - Sha256 + FileName
-  - Sha256 + FolderPath
-  - RegistryKey + RegistryValueName
-
 - Distinguish between frequent, rare and completely unseen categories. A category appearing five times in training is different from one that never appeared in training.
 
 - Investigate IncidentId overlap between training and validation sets. Multiple records belonging to the same incident in both sets could cause data leakage, depending on the prediction objective.
