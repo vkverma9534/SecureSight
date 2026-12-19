@@ -10,3 +10,4 @@ nav:
   - Dataset Overview: dataset.md
   - Exploratory Data Analysis: eda.md
   - Ideas and Actions: Ideas_and_actions.md
+  - Training: training.md
