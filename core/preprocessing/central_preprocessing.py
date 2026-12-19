@@ -36,6 +36,7 @@ class CentralPreprocessing:
         self.data["date_of_month"] = self.data[timestamp_column].dt.day
         self.data["day_of_week"] = self.data[timestamp_column].dt.dayofweek
         self.data["hour"] = self.data[timestamp_column].dt.hour
+        self.data.drop(columns=[timestamp_column], inplace=True)
         return self.data
 
     def frequency_encoding(
@@ -70,3 +71,11 @@ class CentralPreprocessing:
         )
 
         return df
+
+    def remove_OSFamily_column(self):
+        """
+        Removes the 'OSFamily' column from the DataFrame if it exists.
+        """
+        if "OSFamily" in self.data.columns:
+            self.data.drop(columns=["OSFamily"], inplace=True)
+        return self.data
