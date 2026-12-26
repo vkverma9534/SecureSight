@@ -192,7 +192,11 @@ for _, params in enumerate(configs):
 results_df 
 ```
 
-with open("training_results/training.md", "a", encoding="utf-8") as f:
+from pathlib import Path
+
+output_path = Path("docs/training.md")
+
+with output_path.open("a", encoding="utf-8") as f:
     f.write("\n\n### Decision Tree Experiment Results\n\n")
     f.write(results_df.to_markdown(index=False))
     f.write("\n")
