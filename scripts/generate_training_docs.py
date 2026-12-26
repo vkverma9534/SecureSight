@@ -7,7 +7,18 @@ output_path = Path("docs/training.md")
 
 results_df = pd.read_csv(csv_path)
 
-with output_path.open("a", encoding="utf-8") as f:
-    f.write("\n\n### Decision Tree Experiment Results\n\n")
-    f.write(results_df.to_markdown(index=False))
-    f.write("\n")
+content = output_path.read_text(encoding="utf-8")
+
+start_marker = "<!-- RESULTS_START -->"
+end_marker = "<!-- RESULTS_END -->"
+
+table = results_df.to_markdown(index=False)
+
+replacement = f"{start_marker}\n\n{table}\n\n{end_marker}"
+
+content = content.replace(
+    f"{start_marker}\n\n{end_marker}",
+    replacement,
+)
+
+output_path.write_text(content, encoding="utf-8")
