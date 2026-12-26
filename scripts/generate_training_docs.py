@@ -1,5 +1,6 @@
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 csv_path = Path("training_results/decision_tree_experiments.csv")
 output_path = Path("docs/training.md")
